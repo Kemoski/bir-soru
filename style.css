@@ -1,0 +1,116 @@
+:root {
+  --ink: #2b2350;
+  --paper: #fff6e3;
+  --paper-shade: #e8d3b0;
+  --pink: #ff5d7d;
+  --pink-shade: #c9335c;
+  --px: 4px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #6fc3ee;
+  color: var(--ink);
+  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-size: 20px;
+  line-height: 1.35;
+}
+canvas { image-rendering: pixelated; }
+#sky, #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; }
+#fireworks { pointer-events: none; }
+
+main {
+  position: fixed; inset: 0;
+  display: flex;
+  padding: 24px max(20px, env(safe-area-inset-left));
+  overflow: auto;
+}
+/* Evet butonu büyürken kaydırma çubuğu çıkmasın */
+[data-stage="ask"] main { overflow: hidden; }
+main > section { margin: auto; text-align: center; }
+
+/* Köşeleri çentikli piksel çerçeve */
+.panel {
+  width: min(100%, 480px);
+  padding: 32px 24px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 calc(var(--px) * -2) 0 var(--paper-shade),
+    0 calc(var(--px) * -1) 0 var(--ink), 0 var(--px) 0 var(--ink),
+    calc(var(--px) * -1) 0 0 var(--ink), var(--px) 0 0 var(--ink);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 8vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  outline: none;
+}
+p { margin: 0; }
+.heart { width: 72px; margin-bottom: 20px; animation: beat 1s steps(1) infinite; }
+@keyframes beat { 50% { transform: translateY(-4px); } }
+
+.btn {
+  display: inline-block;
+  min-height: 52px;
+  padding: 10px 24px 14px;
+  border: 0; border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 600 22px/1.2 "Pixelify Sans", ui-monospace, monospace;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  --shade: #cfc6e0;
+  box-shadow:
+    inset 0 calc(var(--px) * -1) 0 var(--shade),
+    0 calc(var(--px) * -1) 0 var(--ink), 0 var(--px) 0 var(--ink),
+    calc(var(--px) * -1) 0 0 var(--ink), var(--px) 0 0 var(--ink);
+}
+.btn.yes { background: var(--pink); --shade: var(--pink-shade); color: #2b0f24; }
+.btn:hover { filter: brightness(1.07); }
+.btn:active { padding: 14px 24px 10px; --shade: transparent; }
+.btn:focus-visible, input:focus-visible { outline: 4px solid #1769c2; outline-offset: 6px; }
+
+.answers { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 28px; }
+.answers .btn { min-width: 160px; }
+#tease { position: relative; z-index: 2; min-height: 1.35em; margin-top: 20px; pointer-events: none; }
+.row { display: flex; justify-content: center; gap: 24px; }
+.row { flex-wrap: wrap; margin-top: 28px; }
+#yes { z-index: 1; transition: all .3s steps(5); }
+#no { position: relative; z-index: 2; }   /* hep tıklanabilir kalsın */
+
+.days { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.days .btn { padding-inline: 8px; }
+.days .btn:last-child { grid-column: 1 / -1; }
+
+.clock { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 28px; font-size: 52px; font-weight: 700; }
+.clock input {
+  width: 108px; padding: 8px 0 12px;
+  border: 0; border-radius: 0;
+  background: var(--ink); color: #ffe27a;
+  font: inherit; line-height: 1.1; text-align: center;
+}
+.clock input::placeholder { color: #8a7fb8; opacity: 1; }
+#timeError { min-height: 1.35em; margin-top: 16px; color: #a81443; }
+
+.ticket { margin-top: 24px; padding: 16px; border-block: var(--px) dashed var(--ink); font-size: 28px; }
+.ticket span, .ticket strong { display: block; }
+.ticket strong { font-size: 60px; line-height: 1.1; }
+
+#party { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+#party h1 { color: #ffe27a; font-size: clamp(44px, 13vw, 76px); text-shadow: 4px 4px 0 var(--ink); }
+#cat { display: block; height: min(58vh, 120vw); height: min(58dvh, 120vw); width: auto; image-rendering: auto; visibility: hidden; }
+#cat.show { visibility: visible; animation: pop .4s steps(5); }
+@keyframes pop { from { transform: scale(.1); } }
+
+/* iOS gizli videonun karelerini çözmez; o yüzden görünmez ama ekranda */
+#video { position: fixed; left: 0; bottom: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .heart, #cat.show { animation: none; }
+  #yes { transition: none; }
+}

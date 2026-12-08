@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6fc3ee">
+<title>Sana bir sorum var</title>
+<!-- WhatsApp / Instagram link önizlemesi -->
+<meta property="og:title" content="Sana bir sorum var">
+<meta property="og:description" content="Açman 1 dakika sürer. Sesini de aç :)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff5d7d' d='M1 1h3v1h1V1h3v1h1v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-stage="ask">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<main>
+  <section class="panel" id="ask">
+    <svg class="heart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#ff5d7d" d="M1 1h3v1h1V1h3v1h1v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h1z"/>
+      <path fill="#ffd3dc" d="M2 2h1v1H2z"/>
+    </svg>
+    <h1 id="question" tabindex="-1"></h1>
+    <div class="answers">
+      <div id="yesSlot"><button class="btn yes" id="yes">Evet</button></div>
+      <button class="btn" id="no">Hayır</button>
+    </div>
+    <p id="tease" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="day" hidden>
+    <h1 tabindex="-1">Hangi gün?</h1>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="panel" id="time" hidden>
+    <h1 tabindex="-1">Saat kaçta?</h1>
+    <form id="timeForm" novalidate>
+      <div class="clock">
+        <input id="hour" inputmode="numeric" autocomplete="off" placeholder="--" aria-label="Saat" aria-describedby="timeError">
+        <span aria-hidden="true">:</span>
+        <input id="minute" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="00" aria-label="Dakika" aria-describedby="timeError">
+      </div>
+      <p id="timeError" role="alert"></p>
+      <div class="row">
+        <button class="btn" type="button" data-go="day">Geri</button>
+        <button class="btn yes" type="submit">Devam</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" id="check" hidden>
+    <h1 tabindex="-1">Doğru mu?</h1>
+    <p class="ticket"><span data-day></span><strong data-time></strong></p>
+    <div class="row">
+      <button class="btn" data-go="day">Değiştir</button>
+      <button class="btn yes" id="confirm">Onayla</button>
+    </div>
+  </section>
+
+  <section id="party" hidden>
+    <h1 tabindex="-1">Yaşasın!</h1>
+    <canvas id="cat" role="img" aria-label="Mutlulukla zıplayan kedi"></canvas>
+    <button class="btn" id="close">Kapat</button>
+  </section>
+
+  <section class="panel" id="end" hidden>
+    <h1 tabindex="-1">Görüşürüz!</h1>
+    <p class="ticket"><span data-day></span><strong data-time></strong></p>
+    <div class="row">
+      <button class="btn" id="replay">Kediyi geri getir</button>
+      <a class="btn yes" id="whatsapp" target="_blank" rel="noopener" hidden>WhatsApp'tan haber ver</a>
+    </div>
+  </section>
+</main>
+
+<video id="video" src="kedi.mp4" loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<script src="app.js"></script>
+</body>
+</html>
