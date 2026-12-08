@@ -95,7 +95,6 @@ $("timeForm").addEventListener("submit", (e) => {
 
 /* ---------- Kutlama ---------- */
 const video = $("video"), cat = $("cat");
-let catTimer;
 // Video, o soruları cevaplarken arkada tamamen iner; inmeden Onayla açılmaz.
 function enableConfirm() { $("confirm").disabled = false; $("confirm").textContent = "Onayla"; }
 let waitTimer;
@@ -110,19 +109,17 @@ fetch("kedi.mp4")
   });
 function startParty() {
   go("party");
-  // Telefonlar sesi yalnızca dokunma anında başlatmaya izin verir:
-  // müzik hemen, kedi havai fişeklerden sonra gelir.
+  // Kedi, ses ve havai fişekler aynı anda başlar
+  catCtx.clearRect(0, 0, cat.width, cat.height); // önceki oynatmadan kalan kare
+  lastFrame = -1;
   if (video.currentTime) video.currentTime = 0;
   video.play().catch(() => {});
   startFireworks();
-  catTimer = setTimeout(() => cat.classList.add("show"), 2500);
 }
 $("confirm").addEventListener("click", startParty);
 $("replay").addEventListener("click", startParty);
 $("close").addEventListener("click", () => {
-  clearTimeout(catTimer);
   video.pause();
-  cat.classList.remove("show");
   stopFireworks();
   if (AYARLAR.whatsapp) {
     const text = `Evet! ${choice.day}, saat ${choice.time}. Görüşürüz :)`;

@@ -104,14 +104,12 @@ p { margin: 0; }
 
 #party { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; }
 #party h1 { color: #ffe27a; font-size: clamp(44px, 13vw, 76px); text-shadow: 4px 4px 0 var(--ink); }
-#cat { display: block; height: min(58vh, 120vw); height: min(58dvh, 120vw); width: auto; image-rendering: auto; visibility: hidden; }
-#cat.show { visibility: visible; animation: pop .4s steps(5); }
-@keyframes pop { from { transform: scale(.1); } }
+#cat { display: block; height: min(58vh, 120vw); height: min(58dvh, 120vw); width: auto; image-rendering: auto; }
 
 /* iOS gizli videonun karelerini çözmez; o yüzden görünmez ama ekranda */
 #video { position: fixed; left: 0; bottom: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .heart, #cat.show { animation: none; }
+  .heart { animation: none; }
   #yes { transition: none; }
 }
