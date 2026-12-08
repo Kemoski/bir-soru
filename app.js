@@ -89,16 +89,30 @@ $("timeForm").addEventListener("submit", (e) => {
   }
   choice.time = h.padStart(2, "0") + ":" + m.padStart(2, "0");
   go("check");
+  // İnternet çok kötüyse bile burada takılıp kalmasın
+  if ($("confirm").disabled && !waitTimer) waitTimer = setTimeout(enableConfirm, 40000);
 });
 
 /* ---------- Kutlama ---------- */
 const video = $("video"), cat = $("cat");
 let catTimer;
+// Video, o soruları cevaplarken arkada tamamen iner; inmeden Onayla açılmaz.
+function enableConfirm() { $("confirm").disabled = false; $("confirm").textContent = "Onayla"; }
+let waitTimer;
+fetch("kedi.mp4")
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+  .then((blob) => { video.src = URL.createObjectURL(blob); })
+  .catch(() => { video.src = "kedi.mp4"; })
+  .finally(() => {
+    clearTimeout(waitTimer);
+    enableConfirm();
+    if (stage === "party") video.play().catch(() => {}); // çok geç indiyse
+  });
 function startParty() {
   go("party");
   // Telefonlar sesi yalnızca dokunma anında başlatmaya izin verir:
   // müzik hemen, kedi havai fişeklerden sonra gelir.
-  video.currentTime = 0;
+  if (video.currentTime) video.currentTime = 0;
   video.play().catch(() => {});
   startFireworks();
   catTimer = setTimeout(() => cat.classList.add("show"), 2500);

@@ -71,6 +71,7 @@ p { margin: 0; }
     calc(var(--px) * -1) 0 0 var(--ink), var(--px) 0 0 var(--ink);
 }
 .btn.yes { background: var(--pink); --shade: var(--pink-shade); color: #2b0f24; }
+.btn:disabled { background: #d9cfe0; --shade: #b3a6c4; cursor: wait; }
 .btn:hover { filter: brightness(1.07); }
 .btn:active { padding: 14px 24px 10px; --shade: transparent; }
 .btn:focus-visible, input:focus-visible { outline: 4px solid #1769c2; outline-offset: 6px; }
